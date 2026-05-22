@@ -2,6 +2,45 @@
 
 Enterprise-grade Go backend for a multi-tenant SaaS platform focused on **Accounting**, **Tax**, **Finance**, and **Company Identity Verification**.
 
+## Sapago Installer
+
+This repository includes a Laravel-like project installer named `sapago`.
+
+Install the CLI from this repository:
+
+```sh
+make install-installer
+```
+
+Then create a new project from the template:
+
+```sh
+sapago new namaproject
+```
+
+Useful options:
+
+```sh
+sapago new namaproject --module github.com/you/namaproject
+sapago new namaproject --storage minio
+sapago new namaproject --storage cloudflare-r2
+sapago new namaproject --branch main
+sapago new namaproject --no-git
+```
+
+The installer clones this template, removes the template git history, renames common `azzet` / `Azzet` references to your project name, rewrites `go.mod`, and generates a local `.env` with a fresh `APP_SECRET`.
+
+During creation, Sapago asks for:
+
+1. Go module path
+2. Object storage provider:
+   - `MinIO` for local S3-compatible development storage
+   - `Cloudflare R2` for production S3-compatible storage
+
+If you choose MinIO, Sapago also adds a MinIO service to `docker-compose.yml` and fills local MinIO env values.
+
+---
+
 This backend is designed for medium-to-heavy workload from launch, with enterprise clients, sensitive financial/legal data, strict tenant isolation, strong auditability, and event-driven processing.
 
 ---

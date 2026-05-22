@@ -1,6 +1,7 @@
-.PHONY: build run-api run-worker run-migrate test lint tidy swag clean docker-up docker-down
+.PHONY: build build-installer install-installer run-api run-worker run-migrate test lint tidy swag clean docker-up docker-down
 
 APP_NAME   := azzet
+INSTALLER  := sapago
 BUILD_DIR  := ./bin
 CMD_DIR    := ./cmd
 
@@ -10,7 +11,15 @@ build:
 	go build -o $(BUILD_DIR)/api    $(CMD_DIR)/api
 	go build -o $(BUILD_DIR)/worker $(CMD_DIR)/worker
 	go build -o $(BUILD_DIR)/migrate $(CMD_DIR)/migrate
+	go build -o $(BUILD_DIR)/$(INSTALLER) $(CMD_DIR)/$(INSTALLER)
 	@echo "Binaries placed in $(BUILD_DIR)/"
+
+# Build / install the Sapago project installer
+build-installer:
+	go build -o $(BUILD_DIR)/$(INSTALLER) $(CMD_DIR)/$(INSTALLER)
+
+install-installer:
+	go install ./cmd/$(INSTALLER)
 
 # Run individual services
 run-api:

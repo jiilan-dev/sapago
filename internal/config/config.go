@@ -16,6 +16,8 @@ type Config struct {
 	DatabaseURL string
 	RedisURL    string
 
+	ObjectStorageProvider string
+
 	R2AccountID       string
 	R2AccessKeyID     string
 	R2SecretAccessKey string
@@ -57,6 +59,8 @@ func Load() (*Config, error) {
 		AppSecret:   getEnv("APP_SECRET", ""),
 		DatabaseURL: getEnv("DATABASE_URL", ""),
 		RedisURL:    getEnv("REDIS_URL", "redis://localhost:6379"),
+
+		ObjectStorageProvider: getEnv("OBJECT_STORAGE_PROVIDER", "cloudflare-r2"),
 
 		R2AccountID:       getEnv("R2_ACCOUNT_ID", ""),
 		R2AccessKeyID:     getEnv("R2_ACCESS_KEY_ID", ""),
